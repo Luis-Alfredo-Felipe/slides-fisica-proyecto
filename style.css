@@ -1,0 +1,190 @@
+/* Restablecimiento básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Fondo Azul Noche Profundo */
+body {
+    background-color: #0A1128; 
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- PANTALLA DE INICIO --- */
+#landing-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0A1128;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.8s ease-out;
+}
+
+.landing-content {
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+}
+
+.landing-content h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #00D2FF; 
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.landing-content p {
+    font-size: 1.2rem;
+    color: #A0ABC0; 
+    margin-bottom: 40px;
+}
+
+/* --- CONTENEDOR DEL VIDEO --- */
+#main-presentation {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.video-wrapper {
+    width: 85%;
+    max-width: 1280px;
+    background-color: #000;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    position: relative; /* Clave para el contador */
+}
+
+video {
+    width: 100%;
+    display: block;
+    outline: none;
+}
+
+/* --- BOTONES Y ANIMACIONES DE RESPLANDOR (GLOW) --- */
+button, .btn-yellow {
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Botón Cyan para Iniciar */
+.btn-cyan {
+    background: linear-gradient(135deg, #00D2FF 0%, #0088CC 100%);
+    color: #ffffff;
+}
+
+.btn-cyan:hover {
+    transform: translateY(-3px);
+}
+
+/* NUEVO: Animación de resplandor pulsante Cyan */
+.glow-cyan {
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+    animation: glowPulseCyan 1.8s infinite ease-in-out;
+}
+
+/* Botón Amarillo para el Enlace Final (Ahora Centrado Absoluto) */
+#final-action {
+    display: none; /* Oculto hasta el video 10 */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centrado absoluto perfecto en la página */
+    z-index: 50;
+    animation: slideUpFade 0.8s ease-out;
+}
+
+.btn-yellow {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #0A1128;
+}
+
+.btn-yellow:hover {
+    transform: translateY(-3px);
+}
+
+/* NUEVO: Animación de resplandor pulsante Amarillo */
+.glow-yellow {
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+    animation: glowPulseYellow 1.8s infinite ease-in-out;
+}
+
+/* --- INDICADOR DE DIAPOSITIVA (Estilo Sticker) --- */
+#slide-counter {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 65px;
+    height: 65px;
+    background-color: #00D2FF; 
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 900;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 -5px 0 rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    text-shadow: 2px 2px 0px #0A1128;
+    transition: background-color 0.4s ease, transform 0.2s ease;
+}
+
+.bounce-anim {
+    transform: scale(1.2);
+}
+
+.badge-hidden {
+    display: none !important;
+}
+
+/* --- @KEYFRAMES DE ANIMACIONES --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animación pulsante para resplandor Cyan */
+@keyframes glowPulseCyan {
+    0% { box-shadow: 0 0 10px rgba(0, 210, 255, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(0, 210, 255, 0.8); }
+    100% { box-shadow: 0 0 10px rgba(0, 210, 255, 0.4); }
+}
+
+/* Animación pulsante para resplandor Amarillo */
+@keyframes glowPulseYellow {
+    0% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+    100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+}
+
+/* Entrada animada para el botón final */
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translate(-50%, -10%); } /* Sube y aparece */
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}

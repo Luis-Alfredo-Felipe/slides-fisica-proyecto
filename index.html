@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación | Proyecto de Física</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="landing-screen">
+        <div class="landing-content">
+            <h1>Proyecto de Física</h1>
+            <p>Sistema inicializado. Secuencia de video lista para ejecución.</p>
+            <button id="start-btn" class="btn-cyan glow-cyan">Iniciar Secuencia</button>
+        </div>
+    </div>
+
+    <div id="main-presentation" style="display: none;">
+        <div class="video-wrapper">
+            
+            <div id="slide-counter" class="badge-hidden">1</div>
+
+            <video id="project-video" playsinline></video>
+        </div>
+
+        <div id="final-action">
+            <a href="https://luis-alfredo-felipe.github.io/2do-simulador-fisica/" target="_blank" class="btn-yellow glow-yellow">Abrir Simulador Interactivo</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
